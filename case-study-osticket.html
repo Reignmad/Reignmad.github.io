@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{
+  dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches),
+  scrolled: false, mobileMenu: false, progress: 0
+}" :class="{'dark':dark}" x-init="
+  $watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+  window.addEventListener('scroll', () => {
+    scrolled = window.scrollY > 20;
+    progress = Math.min(100, Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100));
+  }, { passive: true });
+" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Enterprise Help Desk Lab (osTicket) — IT Service Management &amp; Infrastructure Case Study by Oabusa Madubung"/>
+  <meta name="author" content="Oabusa Madubung"/>
+  <title>Enterprise Help Desk Lab — osTicket — Oabusa Madubung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { display: ['PT Sans','sans-serif'], body: ['DM Sans','sans-serif'] },
+          colors: { accent: '#2563EB', 'accent-light': '#3B82F6' }
+        }
+      }
+    }
+  </script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;}
+    html{font-family:'DM Sans',sans-serif;}
+    h1,h2,h3,h4,h5,h6{font-family:'PT Sans',sans-serif;}
+    ::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:#2563EB;border-radius:99px;}
+    body{transition:background-color .3s,color .3s;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4;}
+    .nav-link{position:relative;}
+    .nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:currentColor;transition:width .25s cubic-bezier(.4,0,.2,1);}
+    .nav-link:hover::after{width:100%;}
+    .btn-primary{position:relative;overflow:hidden;}
+    .btn-primary::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:rgba(255,255,255,.18);transform:skewX(-20deg);transition:left .4s cubic-bezier(.4,0,.2,1);}
+    .btn-primary:hover::after{left:160%;}
+    [x-cloak]{display:none!important;}
+    .photo-frame{position:relative;overflow:hidden;background:#e4e4e7;}
+    .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+    .progress-bar{position:fixed;top:0;left:0;height:3px;background:#2563EB;z-index:100;transition:width .1s linear;}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1);}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    .d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}.d4{transition-delay:.28s}
+    .prose-cs h2{font-family:'PT Sans',sans-serif;font-size:1.55rem;font-weight:700;margin:2.75rem 0 1rem;line-height:1.25;}
+    .prose-cs h3{font-family:'PT Sans',sans-serif;font-size:1.15rem;font-weight:700;margin:2rem 0 .6rem;line-height:1.3;color:#2563EB;}
+    .prose-cs p{margin:0 0 1.4rem;line-height:1.82;color:#52525b;}
+    .dark .prose-cs p{color:#a1a1aa;}
+    .prose-cs ul{margin:0 0 1.4rem 1.5rem;list-style:disc;}
+    .prose-cs li{margin-bottom:.45rem;line-height:1.7;color:#52525b;}
+    .dark .prose-cs li{color:#a1a1aa;}
+    .prose-cs blockquote{border-left:3px solid #2563EB;padding:.75rem 1.25rem;margin:0 0 1.8rem;background:#eff6ff;border-radius:0 8px 8px 0;}
+    .dark .prose-cs blockquote{background:#1e293b;}
+    .prose-cs blockquote p{color:#52525b;font-style:italic;margin:0;}
+    .dark .prose-cs blockquote p{color:#a1a1aa;}
+    .prose-cs hr{border:none;border-top:1px solid #e4e4e7;margin:2.5rem 0;}
+    .dark .prose-cs hr{border-top-color:#27272a;}
+    .prose-cs a{color:#2563EB;text-decoration:underline;text-underline-offset:3px;}
+    .prose-cs pre{background:#18181b;color:#f4f4f5;padding:1rem 1.25rem;border-radius:.75rem;overflow-x:auto;font-size:.85rem;margin:0 0 1.4rem;border:1px solid #27272a;}
+    .prose-cs code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.875em;}
+    .stat-card{border-left:3px solid #2563EB;}
+    .img-caption{font-size:.8rem;color:#71717a;text-align:center;margin-top:.6rem;}
+    .dark .img-caption{color:#a1a1aa;}
+  </style>
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased">
+
+  <div class="progress-bar" :style="`width:${progress}%`" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress"></div>
+
+  <header class="fixed top-0.5 left-0 right-0 z-50 transition-all duration-300"
+    :class="scrolled ? 'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5' : 'bg-transparent'">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-display font-bold text-xl tracking-tight z-10">
+        <span class="text-zinc-900 dark:text-white">Oabusa</span><span class="text-accent">Madubung</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <li><a href="index.html#services" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Services</a></li>
+        <li><a href="projects.html" class="nav-link text-accent font-medium">Work</a></li>
+        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">About</a></li>
+        <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <button @click="dark=!dark" class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+          <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+        <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 btn-primary bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">Hire me →</a>
+        <button @click="mobileMenu=!mobileMenu" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Toggle menu">
+          <svg x-show="!mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg x-show="mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div x-show="mobileMenu" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2" class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+      <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium">
+        <li><a href="index.html#services" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Services</a></li>
+        <li><a href="projects.html" @click="mobileMenu=false" class="block text-accent font-medium">Work</a></li>
+        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">About</a></li>
+        <li><a href="index.html#contact" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="pt-32 pb-10 max-w-4xl mx-auto px-6">
+        <a href="projects.html" class="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-accent transition-colors mb-8">← Back to projects</a>
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="text-xs bg-blue-50 dark:bg-zinc-800 text-accent border border-blue-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">ITSM &amp; Help Desk</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Ubuntu Linux</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">osTicket</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">MariaDB</span>
+          <span class="text-xs text-zinc-400 ml-1">2026 · Homelab</span>
+        </div>
+        <h1 class="reveal font-display font-bold text-4xl md:text-5xl lg:text-6xl text-zinc-900 dark:text-white leading-tight mb-6">Enterprise Help Desk Lab — osTicket</h1>
+        <p class="reveal d1 text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed mb-10 max-w-2xl">Deployed a self-hosted osTicket help desk environment on Ubuntu Linux with Apache, PHP, and MariaDB — simulating end-to-end corporate IT support, SLA routing, and incident resolution.</p>
+        <div class="reveal d2 grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-t border-b border-zinc-100 dark:border-zinc-900">
+          <div><p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Project</p><p class="font-medium text-zinc-900 dark:text-white text-sm">ITSM Homelab</p></div>
+          <div><p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Role</p><p class="font-medium text-zinc-900 dark:text-white text-sm">IT Support / SysAdmin</p></div>
+          <div><p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Tech Stack</p><p class="font-medium text-zinc-900 dark:text-white text-sm">Ubuntu, Apache, PHP, MariaDB</p></div>
+          <div><p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">GitHub</p><p class="font-medium text-zinc-900 dark:text-white text-sm"><a href="https://github.com/Reignmad/HelpDesk-Pro-IT-Service-Management-Implementation" target="_blank" class="text-accent hover:underline">View Repo →</a></p></div>
+        </div>
+      </header>
+
+      <div class="max-w-6xl mx-auto px-6 mb-16">
+        <div class="reveal photo-frame w-full h-72 md:h-[480px] rounded-3xl border border-zinc-200 dark:border-zinc-800">
+          <img src="screenshots/01_ticket_dashboard_initial.png" alt="osTicket Agent Ticket Dashboard" loading="eager"/>
+        </div>
+      </div>
+
+      <div class="max-w-4xl mx-auto px-6 mb-16">
+        <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">3</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">SLA Tiers (SEV-A/B/C)</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-accent">2</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Support Departments</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">3</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Automated Help Topics</p>
+          </div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6">
+            <p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">100%</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">End-to-End Ticket Lifecycle</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-4 prose-cs">
+        <h2>Project Overview</h2>
+        <p>This project involved deploying and configuring osTicket, an open-source help desk ticketing system, on an Ubuntu Linux server. The objective was to simulate a corporate IT Support environment where users can submit technical issues, support agents can manage and investigate incidents, and tickets are assigned, prioritised, tracked, and resolved through a structured IT Service Management (ITSM) workflow.</p>
+
+        <h2>System Architecture &amp; Stack</h2>
+        <p>The self-hosted environment runs on an Ubuntu Linux virtual machine using a LAMP-style architecture (Apache, MariaDB, PHP) serving both the end-user Support Centre portal and the Agent Control Panel.</p>
+        <ul>
+          <li><strong>Operating System &amp; Web Server:</strong> Ubuntu Linux virtual machine running Apache HTTP Server (<code>/var/www/html/osticket/</code>)</li>
+          <li><strong>PHP Environment:</strong> Configured with required extensions (<code>mysqli</code>, <code>gd</code>, <code>imap</code>, <code>mbstring</code>, <code>xml</code>)</li>
+          <li><strong>Database Backend:</strong> MariaDB (<code>utf8mb4</code>) with a dedicated <code>osticket_db</code> database and least-privilege <code>osticket_user</code> account</li>
+          <li><strong>Post-Installation Hardening:</strong> Restricted <code>ost-config.php</code> permissions to <code>0644</code> and removed the <code>/setup/</code> directory</li>
+        </ul>
+
+        <blockquote>
+          <p>"Structured IT support relies on clear routing, measurable SLA targets, and thorough root-cause documentation — turning reactive troubleshooting into repeatable service delivery."</p>
+        </blockquote>
+
+        <h2>ITSM Configuration &amp; Workflow</h2>
+        <h3>1. Service Level Agreements (SLAs)</h3>
+        <p>Configured three priority-based SLA plans to enforce response and resolution targets based on incident severity:</p>
+        <ul>
+          <li><strong>SEV-A (1 Hour):</strong> Critical outages and network connectivity incidents</li>
+          <li><strong>SEV-B (4 Hours):</strong> High-priority hardware failures preventing normal work</li>
+          <li><strong>SEV-C (8 Hours):</strong> Standard password resets and general support requests</li>
+        </ul>
+
+        <div class="grid md:grid-cols-2 gap-4 my-8">
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/02_add_sla_plan.png" alt="Add SLA Plan in osTicket" loading="lazy"/>
+            </div>
+            <p class="img-caption">Creating priority-based SLA plans</p>
+          </div>
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/03_sla_plans_list.png" alt="Configured SLA Plans List" loading="lazy"/>
+            </div>
+            <p class="img-caption">Configured SEV-A, SEV-B, and SEV-C SLA plans</p>
+          </div>
+        </div>
+
+        <h3>2. Departments &amp; Agent Extended Access</h3>
+        <p>Created two specialized support departments — <strong>IT Support</strong> (general support and hardware) and <strong>Networking</strong> (connectivity incidents) — and granted extended cross-departmental agent permissions to manage ticket ownership and escalation.</p>
+
+        <div class="grid md:grid-cols-3 gap-4 my-8">
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/04_add_department.png" alt="Add Department" loading="lazy"/>
+            </div>
+            <p class="img-caption">Department configuration</p>
+          </div>
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/05_departments_list.png" alt="Departments List" loading="lazy"/>
+            </div>
+            <p class="img-caption">IT Support &amp; Networking departments</p>
+          </div>
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/06_agent_extended_access.png" alt="Agent Extended Access" loading="lazy"/>
+            </div>
+            <p class="img-caption">Agent extended department access</p>
+          </div>
+        </div>
+
+        <h3>3. Help Topics &amp; Automated Routing</h3>
+        <p>Configured three Help Topics on the end-user Support Centre portal so incoming tickets automatically inherit the correct department, priority, and SLA plan:</p>
+        <ul>
+          <li><strong>Hardware Issue:</strong> Routes to <em>IT Support</em> · Priority: High · SLA: SEV-B (4 Hours)</li>
+          <li><strong>Network Connectivity:</strong> Routes to <em>Networking</em> · Priority: Emergency · SLA: SEV-A (1 Hour)</li>
+          <li><strong>Password Reset:</strong> Routes to <em>IT Support</em> · Priority: Normal · SLA: SEV-C (8 Hours)</li>
+        </ul>
+
+        <div class="grid md:grid-cols-3 gap-4 my-8">
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/07_add_help_topic.png" alt="Add Help Topic" loading="lazy"/>
+            </div>
+            <p class="img-caption">Creating a Help Topic</p>
+          </div>
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/08_help_topic_routing.png" alt="Help Topic Routing" loading="lazy"/>
+            </div>
+            <p class="img-caption">Automated department &amp; SLA routing</p>
+          </div>
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/09_help_topics_list.png" alt="Help Topics List" loading="lazy"/>
+            </div>
+            <p class="img-caption">Active Help Topics overview</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 my-8">
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/10_support_center_portal.png" alt="Support Center Portal" loading="lazy"/>
+            </div>
+            <p class="img-caption">End-user Support Centre portal</p>
+          </div>
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/11_open_new_ticket_user_side.png" alt="Open New Ticket User Side" loading="lazy"/>
+            </div>
+            <p class="img-caption">Submitting a support ticket</p>
+          </div>
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/12_ticket_created_confirmation.png" alt="Ticket Created Confirmation" loading="lazy"/>
+            </div>
+            <p class="img-caption">Ticket creation confirmation</p>
+          </div>
+        </div>
+
+        <h2>Simulated Incident Records</h2>
+
+        <h3>Incident Record 001 — Hardware Failure (Ticket #371646)</h3>
+        <p><strong>Department:</strong> IT Support | <strong>SLA:</strong> SEV-B (4 Hours) | <strong>Status:</strong> Resolved</p>
+        <p>A user reported that their computer powered on with no display output. Physical checks and cable isolation with a known-good HDMI cable identified a faulty HDMI cable. Replaced the cable, verified Windows desktop output with the user, documented internal notes, and closed the ticket.</p>
+
+        <div class="grid md:grid-cols-2 gap-4 my-8">
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/13_agent_ticket_queue.png" alt="Agent Ticket Queue" loading="lazy"/>
+            </div>
+            <p class="img-caption">Agent ticket triage queue</p>
+          </div>
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/14_ticket_resolved_thread.png" alt="Hardware Ticket Resolved Thread" loading="lazy"/>
+            </div>
+            <p class="img-caption">Ticket #371646 investigation and resolution thread</p>
+          </div>
+        </div>
+
+        <h3>Incident Record 002 — Network Connectivity (Ticket #727877)</h3>
+        <p><strong>Department:</strong> Networking | <strong>SLA:</strong> SEV-A (1 Hour) | <strong>Status:</strong> Resolved</p>
+        <p>A user could not access <code>\\fileserver\shared</code> and reported a network warning icon. Running <code>ipconfig /all</code> revealed an APIPA address (<code>169.254.x.x</code>) and no link light on the wall port. Re-seating the loose Ethernet patch cable and running <code>ipconfig /release</code> and <code>ipconfig /renew</code> restored a valid <code>192.168.1.x</code> DHCP lease, gateway connectivity, DNS resolution, and file share access.</p>
+
+        <div class="grid md:grid-cols-3 gap-4 my-8">
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/15_network_ticket_submission.png" alt="Network Ticket Submission" loading="lazy"/>
+            </div>
+            <p class="img-caption">Network connectivity ticket submission</p>
+          </div>
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/16_network_ticket_internal_notes.png" alt="Network Ticket Internal Notes" loading="lazy"/>
+            </div>
+            <p class="img-caption">Internal troubleshooting notes (APIPA/DHCP)</p>
+          </div>
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/17_network_ticket_resolved_thread.png" alt="Network Ticket Resolved Thread" loading="lazy"/>
+            </div>
+            <p class="img-caption">Ticket #727877 resolution and verification</p>
+          </div>
+        </div>
+
+        <h3>Incident Record 003 — Active Directory Account Lockout (Ticket #522180)</h3>
+        <p><strong>Department:</strong> IT Support | <strong>SLA:</strong> SEV-C (8 Hours) | <strong>Status:</strong> Resolved</p>
+        <p>Following user identity verification, checked Active Directory Users and Computers (ADUC) in the separate domain lab environment, confirmed the lockout threshold had triggered, unlocked the account, issued a temporary password with <em>User must change password at next logon</em> enabled, and verified successful desktop login before closing the ticket.</p>
+
+        <div class="grid md:grid-cols-2 gap-4 my-8">
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/18_ad_lockout_ticket_resolved.png" alt="AD Lockout Ticket Resolved" loading="lazy"/>
+            </div>
+            <p class="img-caption">Ticket #522180 account lockout resolution</p>
+          </div>
+          <div>
+            <div class="photo-frame rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="screenshots/19_closed_tickets_queue.png" alt="Closed Tickets Queue" loading="lazy"/>
+            </div>
+            <p class="img-caption">Completed incidents in the closed tickets queue</p>
+          </div>
+        </div>
+
+        <h2>Key Takeaways</h2>
+        <ul>
+          <li>Hands-on deployment and security hardening of a web-based ITSM platform on Ubuntu Linux with Apache, PHP, and MariaDB</li>
+          <li>Structured incident lifecycle execution: <em>Identify → Investigate → Determine Root Cause → Resolve → Verify → Document &amp; Close</em></li>
+          <li>Practical alignment of Help Topics, departmental routing, agent permissions, and priority-based SLA targets</li>
+        </ul>
+
+        <hr/>
+        <p><em>Looking for an IT Support, Service Desk, or Junior Systems Administrator graduate? <a href="index.html#contact">Get in touch</a> or view the full documentation on <a href="https://github.com/Reignmad/HelpDesk-Pro-IT-Service-Management-Implementation" target="_blank">GitHub</a>.</em></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-zinc-100 dark:border-zinc-900">
+    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-zinc-400">© <span id="year"></span> Oabusa Madubung. All rights reserved.</p>
+      <p class="text-xs text-zinc-500">Built with Tailwind CSS &amp; Alpine.js</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
