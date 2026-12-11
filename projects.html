@@ -143,15 +143,16 @@
       return {
         dark: false, scrolled: false, mobileMenu: false, filter: 'all',
         filterOptions: [
-          { value: 'all', label: 'All (3)' },
+          { value: 'all', label: 'All (4)' },
           { value: 'bi', label: 'Business Intelligence' },
           { value: 'infrastructure', label: 'Infrastructure' },
           { value: 'database', label: 'Database' },
         ],
         allProjects: [
-          { id:1, title:'Sales Performance Dashboard', category:'bi', categoryLabel:'Power BI', tags:['Power BI','DAX','Data Viz'], year:'2025', desc:'Interactive executive dashboard with YTD vs PYTD sales analysis using DAX measures and data modelling.', img:'images/ImageOfDashboard.png', url:'case-study-powerbi.html' },
+          { id:1, title:'Enterprise Help Desk Lab — osTicket', category:'infrastructure', categoryLabel:'ITSM', tags:['ITSM','Ubuntu Linux','osTicket','MariaDB'], year:'2026', desc:'Deployed a self-hosted osTicket help desk on Ubuntu Linux with Apache, PHP, and MariaDB — configuring SLAs, Help Topic routing, and end-to-end incident resolution.', img:'screenshots/01_ticket_dashboard_initial.png', url:'case-study-osticket.html' },
           { id:2, title:'Enterprise Active Directory Lab', category:'infrastructure', categoryLabel:'Infrastructure', tags:['Windows Server','PowerShell','Active Directory'], year:'2025', desc:'Deployed Windows Server 2022 with AD DS and automated 1,000+ user accounts using PowerShell.', img:'images/OUs created.png', url:'case-study-adlab.html' },
-          { id:3, title:'Khumbulekhaya Stokvel Database', category:'database', categoryLabel:'SQL', tags:['SQL Server','T-SQL','Database Design'], year:'2024', desc:'Designed a fully normalized 3NF SQL database with 11 tables, stored procedures, and query optimization.', img:'images/network windows for vm.png', url:'case-study-sql.html' },
+          { id:3, title:'Sales Performance Dashboard', category:'bi', categoryLabel:'Power BI', tags:['Power BI','DAX','Data Viz'], year:'2025', desc:'Interactive executive dashboard with YTD vs PYTD sales analysis using DAX measures and data modelling.', img:'images/ImageOfDashboard.png', url:'case-study-powerbi.html' },
+          { id:4, title:'Khumbulekhaya Stokvel Database', category:'database', categoryLabel:'SQL', tags:['SQL Server','T-SQL','Database Design'], year:'2024', desc:'Designed a fully normalized 3NF SQL database with 11 tables, stored procedures, and query optimization.', img:'images/network windows for vm.png', url:'case-study-sql.html' },
         ],
         get visibleCount() {
           if (this.filter === 'all') return this.allProjects.length;
