@@ -143,12 +143,13 @@
       return {
         dark: false, scrolled: false, mobileMenu: false, filter: 'all',
         filterOptions: [
-          { value: 'all', label: 'All (4)' },
+          { value: 'all', label: 'All (5)' },
           { value: 'bi', label: 'Business Intelligence' },
           { value: 'infrastructure', label: 'Infrastructure' },
           { value: 'database', label: 'Database' },
         ],
         allProjects: [
+          { id:5, title:'CloudOps Deployment & Monitoring Platform', category:'infrastructure', categoryLabel:'CloudOps', tags:['Docker Compose','GitHub Actions','Prometheus','Grafana'], year:'2026', desc:'Containerized application deployed to OCI with automated GHCR builds, SSH-based delivery, and Prometheus/Grafana monitoring.', img:'images/cloudops-architecture.svg', url:'case-study-cloudops.html' },
           { id:1, title:'Enterprise Help Desk Lab — osTicket', category:'infrastructure', categoryLabel:'ITSM', tags:['ITSM','Ubuntu Linux','osTicket','MariaDB'], year:'2026', desc:'Deployed a self-hosted osTicket help desk on Ubuntu Linux with Apache, PHP, and MariaDB — configuring SLAs, Help Topic routing, and end-to-end incident resolution.', img:'screenshots/01_ticket_dashboard_initial.png', url:'case-study-osticket.html' },
           { id:2, title:'Enterprise Active Directory Lab', category:'infrastructure', categoryLabel:'Infrastructure', tags:['Windows Server','PowerShell','Active Directory'], year:'2025', desc:'Deployed Windows Server 2022 with AD DS and automated 1,000+ user accounts using PowerShell.', img:'images/OUs created.png', url:'case-study-adlab.html' },
           { id:3, title:'Sales Performance Dashboard', category:'bi', categoryLabel:'Power BI', tags:['Power BI','DAX','Data Viz'], year:'2025', desc:'Interactive executive dashboard with YTD vs PYTD sales analysis using DAX measures and data modelling.', img:'images/ImageOfDashboard.png', url:'case-study-powerbi.html' },

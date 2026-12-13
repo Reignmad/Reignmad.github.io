@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches), scrolled: false }" :class="{'dark':dark}" x-init="$watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light')); window.addEventListener('scroll', () => { scrolled = window.scrollY > 20; }, { passive: true })" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="CloudOps Deployment &amp; Monitoring Platform — CI/CD, containerization, and observability case study by Oabusa Madubung."/>
+  <meta name="author" content="Oabusa Madubung"/>
+  <title>CloudOps Deployment &amp; Monitoring Platform — Oabusa Madubung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{display:['PT Sans','sans-serif'],body:['DM Sans','sans-serif']},colors:{accent:'#2563EB','accent-light':'#3B82F6'}}}}</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;}
+    html{font-family:'DM Sans',sans-serif;}
+    h1,h2,h3{font-family:'PT Sans',sans-serif;}
+    body{transition:background-color .3s,color .3s;}
+    .nav-link{position:relative;}
+    .nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:currentColor;transition:width .25s;}
+    .nav-link:hover::after{width:100%;}
+    .photo-frame{overflow:hidden;background:#e4e4e7;}
+    .photo-frame img{width:100%;height:100%;object-fit:contain;display:block;}
+    .prose-cs h2{font-family:'PT Sans',sans-serif;font-size:1.55rem;font-weight:700;margin:2.75rem 0 1rem;line-height:1.25;}
+    .prose-cs h3{font-family:'PT Sans',sans-serif;font-size:1.15rem;font-weight:700;margin:2rem 0 .6rem;line-height:1.3;color:#2563EB;}
+    .prose-cs p{margin:0 0 1.4rem;line-height:1.82;color:#52525b;}
+    .dark .prose-cs p,.dark .prose-cs li{color:#a1a1aa;}
+    .prose-cs ul{margin:0 0 1.4rem 1.5rem;list-style:disc;}
+    .prose-cs li{margin-bottom:.45rem;line-height:1.7;color:#52525b;}
+    .prose-cs a{color:#2563EB;text-decoration:underline;text-underline-offset:3px;}
+    .stat-card{border-left:3px solid #2563EB;}
+  </style>
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased">
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" :class="scrolled?'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5':'bg-transparent'">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-display font-bold text-xl tracking-tight"><span>Oabusa</span><span class="text-accent">Madubung</span></a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <li><a href="index.html#services" class="nav-link text-zinc-600 dark:text-zinc-400">Services</a></li>
+        <li><a href="projects.html" class="nav-link text-accent">Work</a></li>
+        <li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400">About</a></li>
+        <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400">Contact</a></li>
+      </ul>
+      <button @click="dark=!dark" class="w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-800" :aria-label="dark?'Switch to light mode':'Switch to dark mode'">
+        <span x-text="dark?'☀':'☾'"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <header class="pt-32 pb-10 max-w-4xl mx-auto px-6">
+        <a href="projects.html" class="inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-accent mb-8">← Back to projects</a>
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="text-xs bg-blue-50 dark:bg-zinc-800 text-accent border border-blue-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">CloudOps &amp; Observability</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Docker Compose</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">GitHub Actions</span>
+          <span class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Prometheus &amp; Grafana</span>
+          <span class="text-xs text-zinc-400 ml-1">2026 · OCI</span>
+        </div>
+        <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl leading-tight mb-6">CloudOps Deployment &amp; Monitoring Platform</h1>
+        <p class="text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed mb-10 max-w-3xl">Built a containerized Node.js application with an automated GitHub Actions delivery pipeline to Oracle Cloud Infrastructure, supported by Prometheus metrics and Grafana dashboards.</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-t border-b border-zinc-100 dark:border-zinc-900">
+          <div><p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Platform</p><p class="font-medium text-sm">Oracle Cloud VM</p></div>
+          <div><p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Role</p><p class="font-medium text-sm">CloudOps / DevOps</p></div>
+          <div><p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">Runtime</p><p class="font-medium text-sm">Docker Compose</p></div>
+          <div><p class="text-xs text-zinc-400 uppercase tracking-widest mb-1">GitHub</p><p class="font-medium text-sm"><a class="text-accent hover:underline" href="https://github.com/Reignmad/cloudops-deployment-monitoring" target="_blank" rel="noopener noreferrer">View repository →</a></p></div>
+        </div>
+      </header>
+
+      <div class="max-w-6xl mx-auto px-6 mb-12">
+        <figure class="photo-frame w-full rounded-3xl border border-zinc-200 dark:border-zinc-800 p-4 md:p-8">
+          <img src="images/cloudops-architecture.svg" alt="Architecture diagram showing GitHub Actions building a Docker image, publishing it to GHCR, and deploying to an OCI VM with Nginx, the app, Prometheus, Grafana, and Node Exporter." loading="eager"/>
+        </figure>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400 text-center mt-3">CI/CD and monitoring architecture for the OCI deployment.</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto px-6 mb-12">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6"><p class="font-display font-bold text-3xl">5</p><p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Compose services</p></div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6"><p class="font-display font-bold text-3xl text-accent">15s</p><p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Prometheus scrape interval</p></div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6"><p class="font-display font-bold text-3xl">2</p><p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Metrics targets</p></div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6"><p class="font-display font-bold text-3xl text-accent">2</p><p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">CI/CD jobs</p></div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-6 pb-16 prose-cs">
+        <h2>Project Overview</h2>
+        <p>This project brings application delivery and operational visibility together in a small cloud-hosted environment. The stack packages a Node.js/Express service and its supporting systems into Docker Compose services, then automates image publication and remote deployment from GitHub Actions. Prometheus collects application and host metrics; Grafana is provisioned to query and visualize them.</p>
+
+        <h2>Architecture &amp; Service Stack</h2>
+        <p>Traffic enters through Nginx, which proxies requests to the application over a private Docker bridge network. Prometheus scrapes the app and Node Exporter, while Grafana uses Prometheus as its configured data source. Prometheus and Grafana data are stored in named volumes.</p>
+        <ul>
+          <li><strong>Application:</strong> Node.js 22 / Express API and web UI with a container health check; the image uses a multi-stage build and runs as the non-root <code>node</code> user.</li>
+          <li><strong>Ingress:</strong> Nginx listens on host port 80 and routes public HTTP requests to the app.</li>
+          <li><strong>Monitoring:</strong> Prometheus v2.55.1 scrapes app metrics and Node Exporter v1.8.2 host metrics every 15 seconds.</li>
+          <li><strong>Dashboards:</strong> Grafana v11.3.1 is configured with a Prometheus data source and persistent storage.</li>
+          <li><strong>Networking:</strong> Services communicate on an isolated Docker bridge network; only the required web and monitoring interfaces are published on host ports.</li>
+        </ul>
+
+        <h2>Automated Build &amp; Deployment</h2>
+        <p>Pushes to <code>main</code> start a two-job GitHub Actions workflow. The build job uses the GitHub token to publish both a commit-SHA-tagged and a <code>latest</code> application image to GitHub Container Registry. After the build completes, the deployment job connects to the OCI Ubuntu VM over SSH, updates the repository checkout, authenticates to GHCR, and uses Docker Compose to pull and recreate the stack.</p>
+        <p>The deployed application receives the commit SHA as its version, making the running build traceable to a source revision. The workflow also supports manual dispatch. Required repository secrets provide the VM address, SSH identity, and GHCR pull credentials; none are included in the repository.</p>
+
+        <h2>Application &amp; Observability</h2>
+        <p>The Express service provides a health endpoint, runtime status information, a small deployment-task API, a load-simulation endpoint, and a Prometheus metrics endpoint. Besides default Node.js process metrics, custom metrics track HTTP request totals, request durations, and active in-memory tasks. Node Exporter supplies host CPU, memory, disk, and network metrics.</p>
+        <ul>
+          <li><code>/health</code> reports service liveness and uptime.</li>
+          <li><code>/api/status</code> exposes version, environment, runtime, memory, and CPU-load details.</li>
+          <li><code>/metrics</code> exposes application metrics for Prometheus scraping.</li>
+          <li>Prometheus targets include the application and Node Exporter; Grafana is preconfigured to query Prometheus.</li>
+        </ul>
+
+        <h2>Operational Considerations</h2>
+        <p>The setup documentation calls out cloud and host firewall rules, container health checks, service logs, Prometheus target status, and GHCR authentication as key troubleshooting points. It also explicitly identifies the default Grafana <code>admin</code>/<code>admin</code> credentials as development-only and advises replacing them and restricting access before exposing the platform beyond a private or test environment.</p>
+        <p>Prometheus and Grafana ports are published by the Compose configuration for access to their web interfaces. In a real deployment, those interfaces should be protected by network controls and appropriate authentication rather than exposed broadly.</p>
+
+        <h2>Key Takeaways</h2>
+        <ul>
+          <li>Connected source changes to container builds, registry publication, and remote deployment through a GitHub Actions pipeline.</li>
+          <li>Used a private Compose network, container health checks, persistent monitoring data, and a non-root app process to establish practical operational defaults.</li>
+          <li>Instrumented both application behavior and host health with Prometheus, then made the metrics available through Grafana.</li>
+          <li>Documented deployment prerequisites, credentials, firewall layers, and troubleshooting steps alongside the implementation.</li>
+        </ul>
+        <hr class="my-10 border-zinc-200 dark:border-zinc-800"/>
+        <p>Explore the full implementation and setup documentation in the <a href="https://github.com/Reignmad/cloudops-deployment-monitoring" target="_blank" rel="noopener noreferrer">GitHub repository</a>, or <a href="index.html#contact">get in touch</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-zinc-100 dark:border-zinc-900">
+    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-zinc-400">© <span id="year"></span> Oabusa Madubung. All rights reserved.</p>
+      <p class="text-xs text-zinc-500">Built with Tailwind CSS &amp; Alpine.js</p>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
