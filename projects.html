@@ -45,7 +45,7 @@
         <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
       </ul>
       <div class="flex items-center gap-3">
-        <button @click="dark=!dark;localStorage.setItem('theme',dark?'dark':'light')" class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+        <button @click="dark=!dark;localStorage.setItem('theme',dark?'dark':'light')" class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors" aria-label="Toggle dark mode">
           <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
           <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
         </button>
@@ -72,7 +72,7 @@
       <div class="max-w-6xl mx-auto px-6 relative z-10">
         <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Portfolio</p>
         <h1 class="reveal font-display font-bold text-5xl md:text-6xl text-zinc-900 dark:text-white leading-tight mb-4">All Projects</h1>
-        <p class="reveal text-lg text-zinc-500 dark:text-zinc-400 max-w-xl leading-relaxed mb-8">A complete look at my work across software development, data analytics, and IT infrastructure.</p>
+        <p class="reveal text-lg text-zinc-500 dark:text-zinc-400 max-w-xl leading-relaxed mb-8">A complete look at my work across cloud infrastructure, IT service management, systems administration, data analytics, and databases.</p>
         <div class="reveal flex flex-wrap gap-2">
           <template x-for="f in filterOptions" :key="f.value">
             <button @click="filter = f.value" :class="filter === f.value ? 'bg-accent text-white border-accent' : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700 hover:border-accent'" class="text-sm px-4 py-1.5 rounded-full border transition-colors" x-text="f.label"></button>
@@ -133,7 +133,7 @@
 
   <footer class="border-t border-zinc-100 dark:border-zinc-900">
     <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-sm text-zinc-400">© <span id="year"></span> Oabusa Madubung. All rights reserved.</p>
+      <p class="text-sm text-zinc-400">© <span id="year"></span> Oabusa Madubung · Gauteng, South Africa. All rights reserved.</p>
       <p class="text-xs text-zinc-500">Built with Tailwind CSS &amp; Alpine.js</p>
     </div>
   </footer>
@@ -143,16 +143,18 @@
       return {
         dark: false, scrolled: false, mobileMenu: false, filter: 'all',
         filterOptions: [
-          { value: 'all', label: 'All (4)' },
+          { value: 'all', label: 'All (5)' },
+          { value: 'cloudops', label: 'CloudOps & DevOps' },
+          { value: 'infrastructure', label: 'Infrastructure & ITSM' },
           { value: 'bi', label: 'Business Intelligence' },
-          { value: 'infrastructure', label: 'Infrastructure' },
           { value: 'database', label: 'Database' },
         ],
         allProjects: [
-          { id:1, title:'Enterprise Help Desk Lab — osTicket', category:'infrastructure', categoryLabel:'ITSM', tags:['ITSM','Ubuntu Linux','osTicket','MariaDB'], year:'2026', desc:'Deployed a self-hosted osTicket help desk on Ubuntu Linux with Apache, PHP, and MariaDB — configuring SLAs, Help Topic routing, and end-to-end incident resolution.', img:'screenshots/01_ticket_dashboard_initial.png', url:'case-study-osticket.html' },
-          { id:2, title:'Enterprise Active Directory Lab', category:'infrastructure', categoryLabel:'Infrastructure', tags:['Windows Server','PowerShell','Active Directory'], year:'2025', desc:'Deployed Windows Server 2022 with AD DS and automated 1,000+ user accounts using PowerShell.', img:'images/OUs created.png', url:'case-study-adlab.html' },
-          { id:3, title:'Sales Performance Dashboard', category:'bi', categoryLabel:'Power BI', tags:['Power BI','DAX','Data Viz'], year:'2025', desc:'Interactive executive dashboard with YTD vs PYTD sales analysis using DAX measures and data modelling.', img:'images/ImageOfDashboard.png', url:'case-study-powerbi.html' },
-          { id:4, title:'Khumbulekhaya Stokvel Database', category:'database', categoryLabel:'SQL', tags:['SQL Server','T-SQL','Database Design'], year:'2024', desc:'Designed a fully normalized 3NF SQL database with 11 tables, stored procedures, and query optimization.', img:'images/network windows for vm.png', url:'case-study-sql.html' },
+          { id:1, title:'CloudOps Deployment & Monitoring Platform', category:'cloudops', categoryLabel:'CloudOps', tags:['CloudOps','OCI','Docker','GitHub Actions','Prometheus'], year:'2026', desc:'Containerized Node.js app, Nginx, Prometheus, Grafana & Node Exporter deployed on Oracle Cloud Infrastructure (OCI) via GitHub Actions CI/CD.', img:'images/cloudops-vcn-image.png', url:'case-study-cloudops.html' },
+          { id:2, title:'Enterprise Help Desk Lab — osTicket', category:'infrastructure', categoryLabel:'ITSM', tags:['ITSM','Ubuntu Linux','osTicket','MariaDB'], year:'2026', desc:'Deployed a self-hosted osTicket help desk on Ubuntu Linux with Apache, PHP, and MariaDB — configuring SLAs, Help Topic routing, and end-to-end incident resolution.', img:'screenshots/01_ticket_dashboard_initial.png', url:'case-study-osticket.html' },
+          { id:3, title:'Enterprise Active Directory Lab', category:'infrastructure', categoryLabel:'Infrastructure', tags:['Windows Server','PowerShell','Active Directory'], year:'2025', desc:'Deployed Windows Server 2022 with AD DS and automated 1,000 test user accounts and 995 password resets using PowerShell.', img:'images/OUs created.png', url:'case-study-adlab.html' },
+          { id:4, title:'Sales Performance Dashboard', category:'bi', categoryLabel:'Power BI', tags:['Power BI','DAX','Data Viz'], year:'2025', desc:'Interactive executive dashboard with YTD vs PYTD sales analysis using DAX measures and data modelling.', img:'images/ImageOfDashboard.png', url:'case-study-powerbi.html' },
+          { id:5, title:'Khumbulekhaya Stokvel Database', category:'database', categoryLabel:'SQL', tags:['SQL Server','T-SQL','Database Design'], year:'2024', desc:'Designed a fully normalized 3NF SQL database with 11 tables, stored procedures, and query optimization.', img:'images/network windows for vm.png', url:'case-study-sql.html' },
         ],
         get visibleCount() {
           if (this.filter === 'all') return this.allProjects.length;
