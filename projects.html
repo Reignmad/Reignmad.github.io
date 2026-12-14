@@ -143,18 +143,19 @@
       return {
         dark: false, scrolled: false, mobileMenu: false, filter: 'all',
         filterOptions: [
-          { value: 'all', label: 'All (5)' },
+          { value: 'all', label: 'All (6)' },
           { value: 'cloudops', label: 'CloudOps & DevOps' },
           { value: 'infrastructure', label: 'Infrastructure & ITSM' },
           { value: 'bi', label: 'Business Intelligence' },
           { value: 'database', label: 'Database' },
         ],
         allProjects: [
-          { id:1, title:'CloudOps Deployment & Monitoring Platform', category:'cloudops', categoryLabel:'CloudOps', tags:['CloudOps','OCI','Docker','GitHub Actions','Prometheus'], year:'2026', desc:'Containerized Node.js app, Nginx, Prometheus, Grafana & Node Exporter deployed on Oracle Cloud Infrastructure (OCI) via GitHub Actions CI/CD.', img:'images/cloudops-vcn-image.png', url:'case-study-cloudops.html' },
-          { id:2, title:'Enterprise Help Desk Lab — osTicket', category:'infrastructure', categoryLabel:'ITSM', tags:['ITSM','Ubuntu Linux','osTicket','MariaDB'], year:'2026', desc:'Deployed a self-hosted osTicket help desk on Ubuntu Linux with Apache, PHP, and MariaDB — configuring SLAs, Help Topic routing, and end-to-end incident resolution.', img:'screenshots/01_ticket_dashboard_initial.png', url:'case-study-osticket.html' },
-          { id:3, title:'Enterprise Active Directory Lab', category:'infrastructure', categoryLabel:'Infrastructure', tags:['Windows Server','PowerShell','Active Directory'], year:'2025', desc:'Deployed Windows Server 2022 with AD DS and automated 1,000 test user accounts and 995 password resets using PowerShell.', img:'images/OUs created.png', url:'case-study-adlab.html' },
-          { id:4, title:'Sales Performance Dashboard', category:'bi', categoryLabel:'Power BI', tags:['Power BI','DAX','Data Viz'], year:'2025', desc:'Interactive executive dashboard with YTD vs PYTD sales analysis using DAX measures and data modelling.', img:'images/ImageOfDashboard.png', url:'case-study-powerbi.html' },
-          { id:5, title:'Khumbulekhaya Stokvel Database', category:'database', categoryLabel:'SQL', tags:['SQL Server','T-SQL','Database Design'], year:'2024', desc:'Designed a fully normalized 3NF SQL database with 11 tables, stored procedures, and query optimization.', img:'images/network windows for vm.png', url:'case-study-sql.html' },
+          { id:1, title:'OCI Zero-Trust Lockdown Lab', category:'cloudops', categoryLabel:'Zero Trust', tags:['OCI','Ubuntu','Tailscale','Security List'], year:'2026', desc:'Locked down public SSH ingress and verified identity-based management access through a Tailscale WireGuard overlay tunnel.', img:'images/zero-trust-security-list.jpeg', url:'case-study-zero-trust.html' },
+          { id:2, title:'CloudOps Deployment & Monitoring Platform', category:'cloudops', categoryLabel:'CloudOps', tags:['CloudOps','OCI','Docker','GitHub Actions','Prometheus'], year:'2026', desc:'Containerized Node.js app, Nginx, Prometheus, Grafana & Node Exporter deployed on Oracle Cloud Infrastructure (OCI) via GitHub Actions CI/CD.', img:'images/cloudops-vcn-image.png', url:'case-study-cloudops.html' },
+          { id:3, title:'Enterprise Help Desk Lab — osTicket', category:'infrastructure', categoryLabel:'ITSM', tags:['ITSM','Ubuntu Linux','osTicket','MariaDB'], year:'2026', desc:'Deployed a self-hosted osTicket help desk on Ubuntu Linux with Apache, PHP, and MariaDB — configuring SLAs, Help Topic routing, and end-to-end incident resolution.', img:'screenshots/01_ticket_dashboard_initial.png', url:'case-study-osticket.html' },
+          { id:4, title:'Enterprise Active Directory Lab', category:'infrastructure', categoryLabel:'Infrastructure', tags:['Windows Server','PowerShell','Active Directory'], year:'2025', desc:'Deployed Windows Server 2022 with AD DS and automated 1,000 test user accounts and 995 password resets using PowerShell.', img:'images/OUs created.png', url:'case-study-adlab.html' },
+          { id:5, title:'Sales Performance Dashboard', category:'bi', categoryLabel:'Power BI', tags:['Power BI','DAX','Data Viz'], year:'2025', desc:'Interactive executive dashboard with YTD vs PYTD sales analysis using DAX measures and data modelling.', img:'images/ImageOfDashboard.png', url:'case-study-powerbi.html' },
+          { id:6, title:'Khumbulekhaya Stokvel Database', category:'database', categoryLabel:'SQL', tags:['SQL Server','T-SQL','Database Design'], year:'2024', desc:'Designed a fully normalized 3NF SQL database with 11 tables, stored procedures, and query optimization.', img:'images/network windows for vm.png', url:'case-study-sql.html' },
         ],
         get visibleCount() {
           if (this.filter === 'all') return this.allProjects.length;

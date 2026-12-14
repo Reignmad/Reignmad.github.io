@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{dark: localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches),scrolled:false,mobileMenu:false,progress:0}" :class="{'dark':dark}" x-init="$watch('dark',v=>localStorage.setItem('theme',v?'dark':'light'));window.addEventListener('scroll',()=>{scrolled=window.scrollY>20;progress=Math.min(100,Math.round(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)},{passive:true})" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="OCI Zero-Trust Lockdown Lab case study by Oabusa Madubung"/>
+  <title>OCI Zero-Trust Lockdown Lab — Oabusa Madubung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{display:['PT Sans','sans-serif'],body:['DM Sans','sans-serif']},colors:{accent:'#2563EB'}}}}</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box}html{font-family:'DM Sans',sans-serif}h1,h2,h3{font-family:'PT Sans',sans-serif}body{transition:background-color .3s,color .3s}body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0}[x-cloak]{display:none!important}.progress-bar{position:fixed;top:0;left:0;height:3px;background:#2563EB;z-index:100}.nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:currentColor;transition:width .25s}.nav-link:hover::after{width:100%}.photo-frame{overflow:hidden;background:#e4e4e7}.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}.img-caption{font-size:.8rem;color:#71717a;text-align:center;margin-top:.6rem}.dark .img-caption{color:#a1a1aa}.prose-cs h2{font-size:1.55rem;font-weight:700;margin:2.75rem 0 1rem}.prose-cs h3{font-size:1.15rem;font-weight:700;margin:2rem 0 .6rem;color:#2563EB}.prose-cs p{margin:0 0 1.4rem;line-height:1.82;color:#52525b}.dark .prose-cs p{color:#a1a1aa}.prose-cs ul{margin:0 0 1.4rem 1.5rem;list-style:disc}.prose-cs li{margin-bottom:.45rem;line-height:1.7;color:#52525b}.dark .prose-cs li{color:#a1a1aa}.prose-cs blockquote{border-left:3px solid #2563EB;padding:.75rem 1.25rem;margin:0 0 1.8rem;background:#eff6ff;border-radius:0 8px 8px 0}.dark .prose-cs blockquote{background:#1e293b}.prose-cs blockquote p{font-style:italic;margin:0}.prose-cs table{width:100%;border-collapse:collapse;margin:0 0 1.8rem;font-size:.875rem}.prose-cs th,.prose-cs td{border:1px solid #e4e4e7;padding:.65rem .85rem;text-align:left}.dark .prose-cs th,.dark .prose-cs td{border-color:#27272a}.prose-cs th{background:#f4f4f5;font-weight:700}.dark .prose-cs th{background:#18181b}.prose-cs td{color:#52525b}.dark .prose-cs td{color:#a1a1aa}.stat-card{border-left:3px solid #2563EB}.reveal{opacity:0;transform:translateY(22px);transition:.55s}.reveal.visible{opacity:1;transform:none}
+  </style>
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased">
+  <div class="progress-bar" :style="`width:${progress}%`"></div>
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all" :class="scrolled?'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm':''">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-display font-bold text-xl"><span class="text-zinc-900 dark:text-white">Oabusa</span><span class="text-accent">Madubung</span></a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium"><li><a href="index.html#services" class="nav-link text-zinc-600 dark:text-zinc-400">Services</a></li><li><a href="projects.html" class="nav-link text-accent">Work</a></li><li><a href="index.html#about" class="nav-link text-zinc-600 dark:text-zinc-400">About</a></li><li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400">Contact</a></li></ul>
+      <button @click="dark=!dark" class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <header class="pt-32 pb-10 max-w-4xl mx-auto px-6">
+        <a href="projects.html" class="text-sm text-zinc-500 hover:text-accent">← Back to projects</a>
+        <div class="flex flex-wrap items-center gap-3 my-6"><span class="text-xs bg-blue-50 dark:bg-zinc-800 text-accent border border-blue-200 dark:border-zinc-700 px-2.5 py-1 rounded-full">Cloud Security</span><span class="text-xs bg-zinc-100 dark:bg-zinc-800 px-2.5 py-1 rounded-full">Oracle Cloud (OCI)</span><span class="text-xs bg-zinc-100 dark:bg-zinc-800 px-2.5 py-1 rounded-full">Tailscale</span><span class="text-xs text-zinc-400">2026 · Infrastructure</span></div>
+        <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl leading-tight mb-6">OCI Zero-Trust Lockdown Lab</h1>
+        <p class="text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-2xl">A practical OCI networking drill that removes public SSH exposure and validates secure, identity-based administration through a Tailscale WireGuard overlay.</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-8 mt-8 border-t border-b border-zinc-100 dark:border-zinc-900">
+          <div><p class="text-xs text-zinc-400 uppercase">Cloud Region</p><p class="font-medium text-sm">OCI Johannesburg</p></div>
+          <div><p class="text-xs text-zinc-400 uppercase">Instance</p><p class="font-medium text-sm">Ubuntu 22.04</p></div>
+          <div><p class="text-xs text-zinc-400 uppercase">Overlay</p><p class="font-medium text-sm">Tailscale / WireGuard</p></div>
+          <div><p class="text-xs text-zinc-400 uppercase">GitHub</p><p class="font-medium text-sm"><a href="https://github.com/Reignmad/oci-zero-trust-lockdown-lab" target="_blank" class="text-accent hover:underline">View Repo →</a></p></div>
+        </div>
+      </header>
+      <div class="max-w-6xl mx-auto px-6 mb-16">
+        <div class="photo-frame w-full rounded-3xl border border-zinc-200 dark:border-zinc-800 p-2 md:p-4"><img src="images/zero-trust-lab-architecture.svg" alt="Zero-trust SSH access architecture" class="!object-contain rounded-2xl"/></div>
+        <p class="img-caption">OCI VCN, default-deny ingress, and Tailscale overlay access flow.</p>
+      </div>
+      <div class="max-w-4xl mx-auto px-6 mb-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6"><p class="font-display font-bold text-3xl text-accent">0</p><p class="text-xs text-zinc-500 mt-1">Public SSH Rules</p></div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6"><p class="font-display font-bold text-3xl">100.x</p><p class="text-xs text-zinc-500 mt-1">Tailnet Address</p></div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6"><p class="font-display font-bold text-3xl">22</p><p class="text-xs text-zinc-500 mt-1">SSH Port Removed</p></div>
+          <div class="stat-card bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-5 pl-6"><p class="font-display font-bold text-3xl">ZTNA</p><p class="text-xs text-zinc-500 mt-1">Identity-Based Access</p></div>
+        </div>
+      </div>
+      <div class="max-w-3xl mx-auto px-6 pb-12 prose-cs">
+        <h2>1. Architecture Overview</h2>
+        <p>The lab uses a dedicated OCI Virtual Cloud Network (<code>zero-trust-vcn</code>) and public subnet for initial bootstrap access. Tailscale creates an encrypted peer-to-peer overlay between the Ubuntu workstation and OCI instance. Once tunnel access is verified, OCI ingress for TCP port 22 is removed so management traffic no longer traverses the public internet.</p>
+        <blockquote><p>"Always establish out-of-band management access before revoking primary SSH ingress; otherwise, the instance can become unreachable without console recovery."</p></blockquote>
+
+        <h2>2. Before and After Security State</h2>
+        <table><thead><tr><th>Layer</th><th>Initial State</th><th>Hardened State</th></tr></thead><tbody><tr><td>Public SSH</td><td>TCP 22 allowed from 0.0.0.0/0</td><td>Rule removed; connection times out</td></tr><tr><td>Management tunnel</td><td>Not installed</td><td>Tailscale tailnet provides encrypted SSH access</td></tr><tr><td>Security model</td><td>Network-location trust</td><td>Identity-based, default-deny ingress</td></tr></tbody></table>
+
+        <h2>3. Implementation</h2>
+        <ul>
+          <li>Created a dedicated VCN and public subnet so initial package installation and key setup could occur.</li>
+          <li>Installed Tailscale on both the OCI VM and local Ubuntu workstation, then joined both devices to the same tailnet.</li>
+          <li>Verified SSH using the VM's private Tailscale address before changing OCI firewall rules.</li>
+          <li>Removed the OCI Security List ingress rule allowing TCP port 22 from <code>0.0.0.0/0</code>.</li>
+          <li>Confirmed public SSH timeout while tailnet SSH remained successful.</li>
+        </ul>
+
+        <h2>4. Visual Verification</h2>
+        <div class="my-8"><div class="photo-frame w-full rounded-2xl border border-zinc-200 dark:border-zinc-800"><img src="screenshots/zero-trust-tailscale-success.jpeg" alt="SSH through Tailscale tunnel succeeds" loading="lazy"/></div><p class="img-caption">SSH succeeds over the private Tailscale tunnel after lockdown.</p></div>
+        <div class="my-8"><div class="photo-frame w-full rounded-2xl border border-zinc-200 dark:border-zinc-800"><img src="screenshots/zero-trust-public-ssh-timed-out.jpeg" alt="Public SSH times out after lockdown" loading="lazy"/></div><p class="img-caption">Public SSH to the VM's public IPv4 address times out after the ingress rule is removed.</p></div>
+        <div class="my-8"><div class="photo-frame w-full rounded-2xl border border-zinc-200 dark:border-zinc-800"><img src="images/zero-trust-security-list.jpeg" alt="OCI Security List after SSH ingress removal" loading="lazy"/></div><p class="img-caption">OCI Security List now contains only ICMP diagnostic rules; no SSH ingress remains.</p></div>
+
+        <h2>Key Engineering Takeaways</h2>
+        <ul><li>Default-deny cloud ingress significantly reduces the public attack surface.</li><li>An outbound-initiated overlay provides secure remote management without public SSH listening ports.</li><li>The safe change order is: verify tunnel access, remove exposure, then test both failure and success paths.</li><li>This VCN pattern maps across cloud providers to security groups, firewall rules, and identity-aware access services.</li></ul>
+        <p><em>Interested in cloud infrastructure or defensive networking? <a href="index.html#contact" class="text-accent underline">Get in touch</a> or inspect the full lab evidence on <a href="https://github.com/Reignmad/oci-zero-trust-lockdown-lab" target="_blank" class="text-accent underline">GitHub</a>.</em></p>
+      </div>
+    </article>
+  </main>
+  <footer class="border-t border-zinc-100 dark:border-zinc-900"><div class="max-w-6xl mx-auto px-6 py-8"><p class="text-sm text-zinc-400">© <span id="year"></span> Oabusa Madubung · Gauteng, South Africa. All rights reserved.</p></div></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));</script>
+</body>
+</html>
